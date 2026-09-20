@@ -31,6 +31,62 @@ test('organizeVideo 按 numberTitle 模式命名文件夹', () => {
   assert.equal(path.basename(result.folderPath), 'SSIS-001 タイトル')
 })
 
+test('organizeVideo 演员扁平模式命名为 演员 番号', () => {
+  const video = tmpVideo()
+  const result = organizeVideo(video, 'SSIS-001', 'actorNumber', DATA)
+  assert.equal(path.basename(result.folderPath), '葵 SSIS-001')
+  assert.equal(result.videoPath, path.join(result.folderPath, 'SSIS-001.mp4'))
+})
+
+test('organizeVideo 按演员归档时番号资料夹建在演员目录下', () => {
+  const library = fs.mkdtempSync(path.join(os.tmpdir(), 'avdc-org-'))
+  const video = path.join(library, 'SSIS-001.mp4')
+  fs.writeFileSync(video, 'video')
+
+  const result = organizeVideo(video, 'SSIS-001', 'number', DATA, { groupByActor: true })
+
+  assert.equal(result.folderPath, path.join(library, '葵', 'SSIS-001'))
+  assert.equal(result.videoPath, path.join(result.folderPath, 'SSIS-001.mp4'))
+  assert.ok(fs.existsSync(result.videoPath))
+})
+
+test('organizeVideo 按演员归档但无演员数据时不分层', () => {
+  const video = tmpVideo()
+  const result = organizeVideo(video, 'SSIS-001', 'number', { title: 'T', actors: [] }, {
+    groupByActor: true
+  })
+  assert.equal(result.folderPath, path.join(path.dirname(video), 'SSIS-001'))
+})
+
+test('organizeVideo 按演员归档时已在演员目录下的番号资料夹内不套娃', () => {
+  const library = fs.mkdtempSync(path.join(os.tmpdir(), 'avdc-org-'))
+  const folder = path.join(library, '葵', 'SSIS-001')
+  fs.mkdirSync(folder, { recursive: true })
+  const video = path.join(folder, 'SSIS-001.mp4')
+  fs.writeFileSync(video, 'video')
+
+  const result = organizeVideo(video, 'SSIS-001', 'number', DATA, { groupByActor: true })
+  assert.equal(result.moved, false)
+  assert.equal(result.videoPath, video)
+  assert.equal(result.folderPath, folder)
+})
+
+test('organizeVideo 已在演员为主的收纳文件夹内时不套娃', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'avdc-org-'))
+  const folder = path.join(dir, '葵、乙白 SSIS-001')
+  fs.mkdirSync(folder)
+  const video = path.join(folder, 'SSIS-001.mp4')
+  fs.writeFileSync(video, 'video')
+
+  const result = organizeVideo(video, 'SSIS-001', 'actorNumber', {
+    title: 'T',
+    actors: [{ name: '葵' }, { name: '乙白' }]
+  })
+  assert.equal(result.moved, false)
+  assert.equal(result.videoPath, video)
+  assert.equal(result.folderPath, folder)
+})
+
 test('organizeVideo 已在收纳文件夹内时不套娃', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'avdc-org-'))
   const folder = path.join(dir, 'SSIS-001')

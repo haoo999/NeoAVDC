@@ -59,6 +59,7 @@ test('Settings 中 generateNfo / skipExistingNfo 字段被正确使用', () => {
     generateNfo: true,
     skipExistingNfo: true,
     folderNaming: 'number',
+    groupByActor: false,
     organizeMode: 'inPlace',
     centralLibraryDir: '',
     cropMode: 'center',

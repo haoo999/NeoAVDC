@@ -74,6 +74,7 @@ export function sanitizeSettings(input: unknown): Settings {
     proxyUrl: asNonEmptyString(raw['proxyUrl']),
     requestIntervalSec: asInterval(raw['requestIntervalSec']),
     folderNaming: asFolderNaming(raw['folderNaming']),
+    groupByActor: asBool(raw['groupByActor'], DEFAULT_SETTINGS.groupByActor),
     organizeMode: asOrganizeMode(raw['organizeMode']),
     centralLibraryDir: asNonEmptyString(raw['centralLibraryDir']).trim(),
     cropMode: asCropMode(raw['cropMode']),

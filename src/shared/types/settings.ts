@@ -1,7 +1,7 @@
 export const SITE_IDS = ['JavBus', 'JavDB', 'Jav321', 'DMM'] as const
 export type SiteId = (typeof SITE_IDS)[number]
 
-export const FOLDER_NAMING_MODES = ['number', 'numberTitle', 'numberActorTitle'] as const
+export const FOLDER_NAMING_MODES = ['number', 'numberTitle', 'numberActorTitle', 'actorNumber'] as const
 export type FolderNamingMode = (typeof FOLDER_NAMING_MODES)[number]
 
 export const ORGANIZE_MODES = ['inPlace', 'central'] as const
@@ -21,6 +21,11 @@ export interface Settings {
   proxyUrl: string
   requestIntervalSec: number
   folderNaming: FolderNamingMode
+  /**
+   * 按演员分目录：收纳时先建一层演员目录再进入番号资料夹（`演员/番号…`）。
+   * 无演员数据时跳过分层，直接落在原位置。
+   */
+  groupByActor: boolean
   organizeMode: OrganizeMode
   centralLibraryDir: string
   cropMode: CropMode

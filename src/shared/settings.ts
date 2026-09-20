@@ -5,6 +5,7 @@ export const DEFAULT_SETTINGS: Settings = {
   proxyUrl: '',
   requestIntervalSec: 2,
   folderNaming: 'number',
+  groupByActor: false,
   organizeMode: 'inPlace',
   centralLibraryDir: '',
   cropMode: 'right',

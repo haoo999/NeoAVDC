@@ -101,9 +101,26 @@ test('buildFolderName 清洗非法路径字符', () => {
   assert.equal(buildFolderName('numberTitle', 'SSIS-001', data), 'SSIS-001 abc')
 })
 
+test('buildFolderName 演员为主（扁平）模式', () => {
+  const data = { title: 'SSIS-001 タイトル', actors: [{ name: '葵' }, { name: '乙白' }] }
+  assert.equal(buildFolderName('actorNumber', 'SSIS-001', data), '葵、乙白 SSIS-001')
+  // 无演员时退回纯番号
+  assert.equal(buildFolderName('actorNumber', 'SSIS-001', { title: 'T', actors: [] }), 'SSIS-001')
+})
+
 test('isInsideOrganizedFolder 识别已收纳状态', () => {
   assert.equal(isInsideOrganizedFolder('/dl/SSIS-001/SSIS-001.mp4', 'SSIS-001'), true)
   assert.equal(isInsideOrganizedFolder('/dl/SSIS-001 タイトル/SSIS-001.mp4', 'SSIS-001'), true)
   assert.equal(isInsideOrganizedFolder('/dl/SSIS-001.mp4', 'SSIS-001'), false)
   assert.equal(isInsideOrganizedFolder('/dl/SSIS-999/SSIS-001.mp4', 'SSIS-001'), false)
+})
+
+test('isInsideOrganizedFolder 识别演员为主的文件夹（番号在尾部）', () => {
+  assert.equal(isInsideOrganizedFolder('/dl/葵、乙白 SSIS-001/SSIS-001.mp4', 'SSIS-001'), true)
+  // 嵌套演员目录：直接父目录是番号开头的叶子层
+  assert.equal(isInsideOrganizedFolder('/dl/葵/SSIS-001 葵 T/SSIS-001.mp4', 'SSIS-001'), true)
+  // 大小写不敏感
+  assert.equal(isInsideOrganizedFolder('/dl/葵 ssis-001/SSIS-001.mp4', 'SSIS-001'), true)
+  // 番号只在中间、不在首尾时不算已收纳
+  assert.equal(isInsideOrganizedFolder('/dl/葵 SSIS-001 タイトル/SSIS-001.mp4', 'SSIS-001'), false)
 })

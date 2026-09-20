@@ -26,10 +26,12 @@ export function buildFolderName(
   number: string,
   data: Pick<ScrapedMetadata, 'title' | 'actors'>
 ): string {
+  const actorNames = sanitizeFileName(data.actors.map((a) => a.name).join('、'))
   const parts = [number]
-  if (mode === 'numberActorTitle' && data.actors.length > 0) {
-    const actorNames = data.actors.map((a) => a.name).join('、')
-    parts.push(sanitizeFileName(actorNames))
+  if (mode === 'numberActorTitle' && actorNames) parts.push(actorNames)
+  if (mode === 'actorNumber') {
+    // 演员为主：演员 番号；无演员时退回纯番号，避免产生空段
+    return actorNames ? sanitizeFileName(`${actorNames} ${number}`) : number
   }
   if (mode === 'numberTitle' || mode === 'numberActorTitle') {
     const rest = stripNumberPrefix(data.title, number)
@@ -38,11 +40,14 @@ export function buildFolderName(
   return sanitizeFileName(parts.join(' '))
 }
 
-// 判断视频是否已位于一个以该番号命名的收纳文件夹内（避免重复套娃建子目录）
+// 判断视频是否已位于一个以该番号命名的收纳文件夹内（避免重复套娃建子目录）。
+// 兼容三种位置：番号开头（number* 系列）、番号结尾（演员为主的 `演员 番号`）。
 export function isInsideOrganizedFolder(videoFilePath: string, number: string): boolean {
   const parent = path.basename(path.dirname(videoFilePath))
   if (!parent) return false
-  return parent === number || parent.toUpperCase().startsWith(`${number.toUpperCase()} `)
+  const up = parent.toUpperCase()
+  const num = number.toUpperCase()
+  return up === num || up.startsWith(`${num} `) || up.endsWith(` ${num}`)
 }
 
 export function inferExtension(url: string, fallback = '.jpg'): string {

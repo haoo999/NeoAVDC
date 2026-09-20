@@ -13,8 +13,9 @@ import {
 
 const FOLDER_NAMING_LABELS: Record<FolderNamingMode, string> = {
   number: '番号',
-  numberTitle: '番号 [标题]',
-  numberActorTitle: '番号 - 演员 - 标题'
+  numberTitle: '番号 标题',
+  numberActorTitle: '番号 演员 标题',
+  actorNumber: '演员 番号'
 }
 
 const CROP_LABELS: Record<CropMode, string> = {
@@ -252,6 +253,22 @@ export default function SettingsPage() {
                 </div>
               </div>
             )}
+            <div className="set-row">
+              <div>
+                <div className="label">按演员归档</div>
+                <span className="hint">收纳时先建一层演员目录，番号资料夹放在其下</span>
+              </div>
+              <div className="set-control switch-row">
+                <label className="switch">
+                  <input
+                    type="checkbox"
+                    checked={settings.groupByActor}
+                    onChange={(e) => commit({ groupByActor: e.target.checked })}
+                  />
+                  <span className="track" />
+                </label>
+              </div>
+            </div>
             <div className="set-row">
               <div>
                 <div className="label">海报裁切模式</div>

@@ -5,7 +5,8 @@ import { isSubtitleFile } from '../number/parseNumber'
 import {
   buildFolderName,
   isFlattenedActorFile,
-  isInsideOrganizedFolder
+  isInsideOrganizedFolder,
+  sanitizeFileName
 } from './fileNames'
 
 export interface OrganizeOptions {
@@ -14,6 +15,11 @@ export interface OrganizeOptions {
    * 统一收纳根目录。提供时番号子文件夹建在此目录下；不提供则就地收纳（视频所在目录）。
    */
   targetRootDir?: string
+  /**
+   * 按演员分目录：在番号资料夹外再建一层演员目录（`演员/番号…`）。
+   * 无演员数据时跳过分层。
+   */
+  groupByActor?: boolean
 }
 
 export interface OrganizeResult {
@@ -81,6 +87,7 @@ export function organizeVideo(
   options: OrganizeOptions = {}
 ): OrganizeResult {
   const followSubtitles = options.followSubtitles ?? false
+  const groupByActor = options.groupByActor ?? false
   const originalDir = path.dirname(filePath)
   const originalBase = path.basename(filePath, path.extname(filePath))
   const targetRoot = options.targetRootDir
@@ -88,9 +95,18 @@ export function organizeVideo(
     : originalDir
 
   const folderName = buildFolderName(folderNaming, number, meta)
-  const folderPath = path.join(targetRoot, folderName)
+  // 按演员分目录：番号资料夹外再套一层演员目录；无演员数据时跳过分层
+  const actorDir =
+    groupByActor && meta.actors.length > 0
+      ? sanitizeFileName(meta.actors.map((a) => a.name).join('、'))
+      : ''
+  const folderPath = actorDir
+    ? path.join(targetRoot, actorDir, folderName)
+    : path.join(targetRoot, folderName)
 
   // 已在以该番号命名的收纳文件夹内时，不重复搬移、不再套娃，直接复用现有目录
+  // （原地收纳时 targetRoot 即视频所在目录，父目录名匹配即可；统一收纳时重算的
+  //   folderPath 与现目录相同，后续走 moved=false 的良性 no-op）
   const alreadyOrganized =
     path.resolve(originalDir) === path.resolve(targetRoot) &&
     isInsideOrganizedFolder(filePath, number)

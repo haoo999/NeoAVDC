@@ -294,6 +294,7 @@ export class Engine {
     try {
       const organized = organizeVideo(task.filePath, number, settings.folderNaming, metadata, {
         followSubtitles: settings.followSubtitles,
+        groupByActor: settings.groupByActor,
         targetRootDir:
           settings.organizeMode === 'central' ? settings.centralLibraryDir : undefined
       })
