@@ -107,18 +107,18 @@
 
 ### 4.1 下载
 
-**Release v0.0.3**：
+**Release v0.0.4**：
 
-- **macOS**（universal，Intel + Apple Silicon）：[NeoAVDC-0.0.3-universal.dmg](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.3/NeoAVDC-0.0.3-universal.dmg)
-- **Windows**（x64，NSIS 安装包）：[NeoAVDC-0.0.3-x64.exe](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.3/NeoAVDC-0.0.3-x64.exe)
-- **Linux**（x64，AppImage）：[NeoAVDC-0.0.3-x64.AppImage](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.3/NeoAVDC-0.0.3-x64.AppImage)
+- **macOS**（universal，Intel + Apple Silicon）：[NeoAVDC-0.0.4-universal.dmg](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.4/NeoAVDC-0.0.4-universal.dmg)
+- **Windows**（x64，NSIS 安装包）：[NeoAVDC-0.0.4-x64.exe](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.4/NeoAVDC-0.0.4-x64.exe)
+- **Linux**（x64，AppImage）：[NeoAVDC-0.0.4-x64.AppImage](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.4/NeoAVDC-0.0.4-x64.AppImage)
 
 全部版本见 [Releases](../../releases) 页面。也支持从源码运行（参见 [4.3 源码运行](#43-源码运行)）。
 
 > 本版本未做代码签名（macOS 无 Developer ID、Windows 无 EV 证书）。
 > - **macOS**：首次打开如遇「无法验证开发者」，在「系统设置 → 隐私与安全性」中点击「仍要打开」，或对解压后的 app 执行 `xattr -dr com.apple.quarantine /Applications/NeoAVDC.app`。
 > - **Windows**：SmartScreen 可能提示「Windows 已保护你的电脑」，点击「更多信息 → 仍要运行」。
-> - **Linux**：下载后给 AppImage 加可执行权限 `chmod +x NeoAVDC-0.0.3-x64.AppImage` 后直接运行。
+> - **Linux**：下载后给 AppImage 加可执行权限 `chmod +x NeoAVDC-0.0.4-x64.AppImage` 后直接运行。
 
 ### 4.2 简明教程
 
@@ -152,7 +152,8 @@ npm run dist:linux   # 打包 Linux x64 AppImage 到 release/
 - **刮削源**：JavBus / JavDB / Jav321 可开关并排序；HEYZO / FC2 按番号类型自动路由、始终启用。
 - **代理**：HTTP/HTTPS 代理 URL，留空直连；访问 DMM 建议使用日本节点。
 - **请求间隔**：每次请求后的礼貌延迟（秒），避免被源站限流。
-- **命名规则**：`number` / `numberTitle` / `numberActorTitle`。
+- **命名规则**：`number`（番号）/ `numberTitle`（番号 标题）/ `numberActorTitle`（番号 演员 标题）/ `actorNumber`（演员 番号；无演员数据时退回纯番号）。
+- **按演员归档**：开启后收纳时先建一层演员目录，番号资料夹放在其下（`演员/番号…`）；无演员数据时跳过分层。
 - **收纳模式**：原地收纳为番号子文件夹，或统一移入指定收纳根目录（`centralLibraryDir`）。
 - **裁切模式**：`right`（默认，正面封面）/ `center` / `full`。
 - **去水印**：海报右上角 logo 模糊遮挡开关。

@@ -68,18 +68,18 @@ The closer the filename is to a clean code, the higher the recognition rate. Cas
 
 ## Download
 
-**Release v0.0.3**:
+**Release v0.0.4**:
 
-- **macOS** (universal, Intel + Apple Silicon): [NeoAVDC-0.0.3-universal.dmg](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.3/NeoAVDC-0.0.3-universal.dmg)
-- **Windows** (x64, NSIS installer): [NeoAVDC-0.0.3-x64.exe](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.3/NeoAVDC-0.0.3-x64.exe)
-- **Linux** (x64, AppImage): [NeoAVDC-0.0.3-x64.AppImage](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.3/NeoAVDC-0.0.3-x64.AppImage)
+- **macOS** (universal, Intel + Apple Silicon): [NeoAVDC-0.0.4-universal.dmg](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.4/NeoAVDC-0.0.4-universal.dmg)
+- **Windows** (x64, NSIS installer): [NeoAVDC-0.0.4-x64.exe](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.4/NeoAVDC-0.0.4-x64.exe)
+- **Linux** (x64, AppImage): [NeoAVDC-0.0.4-x64.AppImage](https://github.com/haoo999/NeoAVDC/releases/download/v0.0.4/NeoAVDC-0.0.4-x64.AppImage)
 
 See all versions on the [Releases](https://github.com/haoo999/NeoAVDC/releases) page. Running from source is also supported (see [Run from source](#run-from-source)).
 
 > The binaries are not code-signed (no Apple Developer ID, no Windows EV certificate).
 > - **macOS**: on first launch, if you see "cannot verify developer", go to **System Settings → Privacy & Security** and click "Open Anyway", or run `xattr -dr com.apple.quarantine /Applications/NeoAVDC.app`.
 > - **Windows**: SmartScreen may show "Windows protected your PC" — click "More info → Run anyway".
-> - **Linux**: `chmod +x NeoAVDC-0.0.3-x64.AppImage` then run it.
+> - **Linux**: `chmod +x NeoAVDC-0.0.4-x64.AppImage` then run it.
 
 ## Quick start
 
@@ -113,7 +113,8 @@ Tests use only Node's built-in `node:test` + `node:assert/strict`; no Jest/Vites
 - **Scraping sources**: JavBus / JavDB / Jav321 can be toggled and ordered; HEYZO / FC2 are auto-routed by code type and always enabled.
 - **Proxy**: HTTP/HTTPS proxy URL; leave empty for direct connection. A Japan exit node is recommended for DMM.
 - **Request interval**: a polite delay (seconds) after each request to avoid rate limiting.
-- **Naming rule**: `number` / `numberTitle` / `numberActorTitle`.
+- **Naming rule**: `number` / `numberTitle` / `numberActorTitle` / `actorNumber` (actor + number; falls back to the bare number when no actor data).
+- **Group by actor**: when enabled, organizing creates one actor-level folder and places the number folder inside it (`actor/number…`); skipped when no actor data.
 - **Organize mode**: in-place into a numbered subfolder, or move into a central library root (`centralLibraryDir`).
 - **Crop mode**: `right` (default, front cover) / `center` / `full`.
 - **Watermark removal**: toggle the top-right logo blur mask.
